@@ -116,7 +116,7 @@ proxy-groups:
   interval: 300
   tolerance: 50
   lazy: true
-  filter: '^(?:.*Russia \| YT|.*Russia #2 \| YT|.*Russia \| LTE \| YT|.*Russia #2 \| LTE \| YT)$'
+  filter: '(?i)(Russia|Россия|🇷🇺)'
   use:
   - vless-space
 - name: RU-PROXY
