@@ -47,14 +47,14 @@ dns:
     - 1.1.1.1
 proxy-providers:
   vless-space:
-    type: http
-    url: "https://YOUR_CLASH_SUBSCRIPTION_URL"
-    path: ./proxy_providers/vless-space.yaml
-    interval: 3600
-    proxy: DIRECT
     header:
       User-Agent:
-      - Agent
+      - mihomo/1.19.29
+    type: http
+    url: "https://YOUR_CLASH_SUBSCRIPTION_URL"
+    path: ./proxy_providers/vless-space-mihomo.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -111,16 +111,16 @@ proxy-groups:
   - vless-space
 - name: RU
   type: url-test
-  url: http://connectivitycheck.gstatic.com/generate_204
+  url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   lazy: true
-  filter: '^(?:.*Russia \| YT|.*Russia #2 \| YT|.*Russia \| LTE \| YT|.*Russia #2 \| LTE \| YT)$'
+  filter: '(?i)(Russia|Россия|🇷🇺)'
   use:
   - vless-space
 - name: RU-PROXY
   type: fallback
-  url: https://www.avito.ru
+  url: https://www.gstatic.com/generate_204
   interval: 300
   timeout: 5000
   lazy: false

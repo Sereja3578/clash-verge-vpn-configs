@@ -13,3 +13,6 @@ Russia.yaml
 *.bak
 *.tmp
 *.log
+
+# Local troubleshooting history
+/LOCAL_NOTES.md
